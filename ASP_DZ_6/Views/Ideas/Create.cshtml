@@ -1,0 +1,14 @@
+﻿@model Idea
+
+<h2>Form create idea</h2>
+
+<form class="col-5 d-grid gap-2 mx-auto" action="/Ideas/Create" method="post">
+	<input type="hidden" name="Id" value="0" />
+	<label for="Title">Title</label>
+	<input type="text" name="Title" />
+	<label for="Author">Author</label>
+	<input type="text" name="Author" />
+	<label for="Description">Description</label>
+	<textarea name="Description"></textarea>
+	<button type="submit">Create</button>
+</form>

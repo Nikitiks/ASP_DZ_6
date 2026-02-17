@@ -1,0 +1,14 @@
+﻿@model IEnumerable<Idea>;
+
+<h2>List ideas</h2>
+
+<a class="link-dark" href="/Ideas/Create">Create new idea</a>
+
+<ul>
+    @foreach (var idea in Model)
+    {
+        <li>
+            <a class="link-info" href="/Ideas/Details/@idea.Id">@idea.Title</a> — Author: @idea.Author
+        </li>
+    }
+</ul>

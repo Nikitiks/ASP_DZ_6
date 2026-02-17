@@ -1,0 +1,17 @@
+﻿@model Idea
+
+<h2>Details</h2>
+
+<p><strong>Author:</strong> @Model.Author</p>
+<p><strong>Description:</strong></p>
+<p>@Model.Description</p>
+
+<a href="/Ideas/Index">Back to list</a>
+<hr />
+
+<form class="col-5 d-grid gap-2 mx-auto" action="/Votes/Vote" method="post">
+	<input type="hidden" name="ideaId" value="@Model.Id" />
+	<label for="voter">Your name:</label>
+	<input type="text" name="voter" required />
+	<button type="submit">Vote</button>
+</form>

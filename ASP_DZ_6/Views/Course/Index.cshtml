@@ -1,0 +1,20 @@
+﻿@model List<Course>
+
+<h2>Список курсов</h2>
+	@{
+			foreach(var course in Model)
+			{
+            <section style="margin-bottom: 20px;">
+                <h4>@course.Name</h4>
+                <p>Цена: @course.Price $</p>
+                <p>Статус: @(course.isSubscribed ? "Подписан" : "Не подписан")</p>
+
+                <form asp-controller="Course" asp-action="Subscribe" method="post">
+                    <input type="hidden" name="Id" value="@course.Id" />
+                    <button type="submit" class="btn btn-primary">
+                        @(course.isSubscribed ? "Отписаться" : "Подписаться")
+                    </button>
+                </form>
+            </section>
+			} 
+		}

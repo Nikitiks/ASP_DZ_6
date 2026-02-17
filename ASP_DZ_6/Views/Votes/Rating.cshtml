@@ -1,0 +1,19 @@
+﻿@model IEnumerable<dynamic>
+
+<h2>Idea rate</h2>
+
+<a href="/Ideas/Index">Back to list</a>
+
+@if (TempData["MessageError"] != null)
+{
+<div style="color:red;">@TempData["MessageError"]</div>
+}
+
+<ol>
+	@foreach(var it in Model)
+	{
+		<li>
+			<strong>@it.Idea.Title</strong> - Votes: @it.VoteCount | Author: @it.Idea.Author | <a href="/Ideas/Details/@it.Idea.Id">Details</a>
+		</li>
+	}
+</ol>
